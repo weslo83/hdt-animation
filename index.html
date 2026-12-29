@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Heater drain tank · Potential reinforcement pad leakage</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#0b131c;color:#eff5fa}main{max-width:1120px;margin:auto;padding:2vw}h1{font-size:clamp(26px,3vw,40px);margin:8px 0}p{color:#bdcbd7;line-height:1.5;margin:0 0 16px}video{width:100%;max-height:69vh;background:#101b25;aspect-ratio:16/9;border-radius:8px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}button,a{font:inherit;font-size:15px;border:1px solid #344653;color:#eaf6ff;background:#172835;border-radius:7px;cursor:pointer;padding:11px;text-decoration:none}button:hover,a:hover,button[aria-current=true]{background:#153d44;color:#93f5ed;border-color:#47aeae}strong{color:#83e5e4}
+</style></head>
+<body><main><h1>Heater drain tank</h1><p>Potential reinforcement pad leakage · 50 seconds · Silent</p>
+<video controls playsinline muted preload="metadata" src="HDT.mp4#t=0.1" aria-label="Illustration of a possible leakage path"></video>
+<nav aria-label="Chapters"><button data-t="0">Overview</button><button data-t="7">Components</button><button data-t="14">Exploded view</button><button data-t="22">Cutaway</button><button data-t="32">Leak path</button><button data-t="43">Exterior</button><a href="HDT.mp4" download>Download 4K</a></nav>
+<p><strong>Illustrative only.</strong> Steam could pass through a shell defect, travel beneath a reinforcement pad and escape through a separate ¼-inch weep hole. The actual leak path requires engineering verification.</p></main>
+<script>
+const v=document.querySelector('video'),buttons=[...document.querySelectorAll('button')];
+buttons.forEach(b=>b.onclick=()=>{v.currentTime=Number(b.dataset.t)+.4;v.play()});
+v.ontimeupdate=()=>{const active=buttons.filter(b=>v.currentTime>=Number(b.dataset.t)).pop();buttons.forEach(b=>b.setAttribute('aria-current',String(b===active)))}
+</script></body></html>
