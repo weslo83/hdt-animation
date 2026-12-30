@@ -1,14 +1,218 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Heater drain tank · Potential reinforcement pad leakage</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b131c">
+<meta name="description" content="A 50-second cutaway of N35F503A shows how a reinforcement pad vents and how two possible leak paths can lead to the same weep hole.">
+<title>Heater drain tank | How the weep hole works</title>
 <style>
-:root{color-scheme:dark;font:16px system-ui;background:#0b131c;color:#eff5fa}main{max-width:1120px;margin:auto;padding:2vw}h1{font-size:clamp(26px,3vw,40px);margin:8px 0}p{color:#bdcbd7;line-height:1.5;margin:0 0 16px}video{width:100%;max-height:69vh;background:#101b25;aspect-ratio:16/9;border-radius:8px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}button,a{font:inherit;font-size:15px;border:1px solid #344653;color:#eaf6ff;background:#172835;border-radius:7px;cursor:pointer;padding:11px;text-decoration:none}button:hover,a:hover,button[aria-current=true]{background:#153d44;color:#93f5ed;border-color:#47aeae}strong{color:#83e5e4}
+/* Hallmark · custom engineering film player. Use the original dark palette, a full-cutaway poster and a time-coded chapter list. */
+/* Keep transport controls clear of the vent diagram when a still is selected. */
+:root{
+ color-scheme:dark;
+ --base:#0b131c;--frame:#101c29;--rule:#344754;--text:#f4f8fa;--secondary:#bbcbd6;
+ --accent:#8beae2;--tint:#163539;--focus:#ffd298;--hot:#ffbc76;--shadow:#080f16;
+ font:16px/1.48 system-ui,-apple-system,sans-serif;background:var(--base);color:var(--text)
+}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}button,a,summary{touch-action:manipulation}button,a{font:inherit;color:inherit}button,summary{cursor:pointer}a{text-underline-offset:.2em;color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+main{max-width:1336px;margin:auto;padding:clamp(18px,3vw,44px) clamp(16px,3.8vw,52px) 42px}
+header,.downloads,.duration,.controls,.explain,.rail-heading{display:flex;align-items:center}
+header{justify-content:space-between;gap:18px;margin-bottom:22px}
+h1,h2,p{margin:0}h1{font-size:clamp(1.8rem,3.8vw,2.85rem);letter-spacing:-.044em;line-height:1.14;font-weight:650}
+.deck{font-size:1.03rem;color:var(--secondary);margin-top:7px}
+.tag,time,.duration,.rail-heading{font-size:.83rem;font-variant-numeric:tabular-nums}
+.tag{color:var(--accent);font-weight:700;margin-right:11px}
+.downloads{flex-wrap:wrap;gap:8px}
+.downloads a,#retry{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;min-height:44px;color:var(--text);background:var(--frame);border:1px solid var(--rule);border-radius:7px;text-decoration:none;font-size:.92rem;font-weight:550}
+.downloads a:hover,#retry:hover{border-color:var(--accent);color:var(--accent)}
+svg{width:18px;height:18px;flex-shrink:0}
+.display{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,23%);align-items:start;gap:clamp(23px,2.4vw,36px)}
+.film{position:relative;background:var(--frame);border-radius:7px;box-shadow:0 0 0 1px var(--rule)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:inherit;background:var(--frame)}
+#play{position:absolute;bottom:6.3%;left:4%;padding:12px 18px;border:0;border-radius:7px;background:var(--accent);color:var(--shadow);font-weight:720;display:flex;align-items:center;gap:9px;min-height:46px}
+#play:hover{background:var(--text)}
+.rail-heading{height:34px;justify-content:space-between;font-weight:650;color:var(--secondary)}
+.duration{color:var(--secondary);letter-spacing:0;font-weight:400;text-transform:none;gap:8px}
+nav{display:grid;gap:0}
+nav button{display:flex;gap:15px;align-items:center;background:none;border:0;border-top:1px solid var(--rule);border-left:3px solid transparent;padding:9px 8px 9px 12px;text-align:left;font-size:.97rem;font-weight:510;line-height:1.22;min-height:clamp(44px,3.65vw,53px)}
+time{color:var(--secondary);font-family:ui-monospace,Menlo,monospace}
+nav button[aria-current=true]{color:var(--accent);border-left-color:var(--accent);background:var(--tint);font-weight:650}
+nav button[aria-current=true] time{color:inherit}
+@media(hover:hover){nav button:hover{color:var(--accent);background:var(--frame)}}
+nav button:focus-visible{outline-offset:-2px}
+.active-text{display:flex;align-items:baseline;gap:15px;color:var(--secondary);font-size:1rem;line-height:1.5;margin:16px 0 0;min-height:3em}
+#now{color:var(--accent);flex:0 0 auto;font-weight:640}
+.explain{align-items:flex-start;justify-content:space-between;border-top:1px solid var(--rule);margin-top:22px;padding-top:23px;gap:24px}
+.explain h2{font-size:clamp(1.23rem,2vw,1.5rem);letter-spacing:-.025em;line-height:1.24}
+.explain p{color:var(--secondary);max-width:75ch;margin-top:8px}
+strong{color:var(--text)}
+.controls{flex:0 0 260px;gap:8px;flex-direction:column;align-items:stretch}
+.controls button{font-size:.95rem;border-radius:6px;border:1px solid var(--rule);min-height:46px;text-align:left;padding:10px 13px;background:var(--frame);display:flex;gap:10px;align-items:center}
+.controls button span{color:var(--hot);font-variant-numeric:tabular-nums;font-size:.84rem}
+.controls button:hover,.controls button[aria-pressed=true]{border-color:var(--hot)}
+summary{font-weight:550;min-height:44px;padding:10px 0;color:var(--accent);width:fit-content}
+details{margin-top:6px;font-size:.94rem}
+details p{margin-bottom:6px}
+details a{display:flex;align-items:center;min-height:44px;width:fit-content}
+#resume{border:1px solid var(--accent);border-radius:6px;color:var(--accent);background:var(--tint);padding:8px 14px;min-height:44px;margin-top:12px;font-weight:600}
+#resume:hover{background:var(--accent);color:var(--base)}
+video:not([controls]){cursor:pointer}
+#notice a{display:inline-flex;min-height:44px;align-items:center}#notice{padding:12px 3px;color:var(--hot)}
+#retry{margin:8px 0}
+@media(max-width:1060px){
+ .display{grid-template-columns:minmax(0,1fr) 230px;gap:19px}
+ nav button{font-size:.91rem;gap:10px;min-height:44px;padding:7px 3px 7px 8px}
+ .active-text{display:block;font-size:.98rem;min-height:0}
+ #now{margin-right:8px}.controls{flex-basis:220px}
+}
+@media(max-width:900px){
+ .display{display:block}header{margin-bottom:18px}.rail-heading{margin-top:14px}
+ nav{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:9px}
+ .active-text{min-height:4.5em;margin-top:12px}
+ .downloads a{font-size:.88rem;padding:10px}
+ .explain{margin-top:17px;display:block;padding-top:17px}.controls{flex-direction:row;flex-wrap:wrap;margin-top:8px}.controls button{flex:1 1 175px}
+}
+@media(max-width:700px){
+ header{display:block}main{display:flex;flex-direction:column}
+ .downloads{margin-top:14px;gap:16px}.downloads a{background:none;border:0;min-height:44px;padding:7px 0;color:var(--accent)}
+ .desktop{display:none}footer{margin-top:14px;border-top:1px solid var(--rule)}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px}
+ nav button{min-height:46px;font-size:.9rem;gap:7px;padding:7px 4px 7px 6px}time{font-size:.75rem}
+ .deck{font-size:.95rem;margin-top:5px;line-height:1.35}.tag{font-size:.78rem;margin-right:8px}
+ .active-text{font-size:.97rem;min-height:4.5em}
+ #play .long{display:none}#play{padding:9px 13px;font-size:.94rem;min-height:44px}
+ .explain p{font-size:.98rem}
+}
+@media(min-width:701px){footer{display:none}}
+@media(max-width:365px){nav button{font-size:.835rem;padding-left:4px}main{padding-inline:12px}.active-text{min-height:6em}}
+@media(max-height:520px) and (orientation:landscape){main{padding-top:8px}.film{max-width:150svh;margin:auto}header{margin-bottom:10px}h1{font-size:1.45rem}.deck{font-size:.87rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style></head>
-<body><main><h1>Heater drain tank</h1><p>Potential reinforcement pad leakage · 50 seconds · Silent</p>
-<video controls playsinline muted preload="metadata" src="HDT.mp4#t=0.1" aria-label="Illustration of a possible leakage path"></video>
-<nav aria-label="Chapters"><button data-t="0">Overview</button><button data-t="7">Components</button><button data-t="14">Exploded view</button><button data-t="22">Cutaway</button><button data-t="32">Leak path</button><button data-t="43">Exterior</button><a href="HDT.mp4" download>Download 4K</a></nav>
-<p><strong>Illustrative only.</strong> Steam could pass through a shell defect, travel beneath a reinforcement pad and escape through a separate ¼-inch weep hole. The actual leak path requires engineering verification.</p></main>
+<body>
+<main>
+<header>
+ <div><h1>Heater drain tank</h1><p class="deck"><span class="tag">N35F503A</span>Potential reinforcement pad leakage</p></div>
+ <div class="downloads desktop">
+  <a href="HDT-1080.mp4?v=2" download="HDT-1080p.mp4">Download 1080p</a>
+  <a href="HDT.mp4" download="HDT-4K.mp4"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download 4K</a>
+ </div>
+</header>
+<div class="display">
+ <section aria-label="Animation">
+  <div class="film">
+   <video id="film" width="1920" height="1080" playsinline controls muted preload="metadata" poster="vent.jpg?v=2" aria-label="Heater drain tank cutaway showing how the reinforcement pad vents" aria-describedby="description">
+    <source src="HDT-1080.mp4?v=2" type="video/mp4" media="(max-width: 900px)">
+    <source src="HDT.mp4?v=2" type="video/mp4">
+    <track kind="chapters" src="chapters.vtt?v=2" srclang="en" label="Chapters">
+    <a href="HDT-1080.mp4?v=2">Open the silent movie</a>
+   </video>
+   <button type="button" id="play" aria-label="Play animation" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2l13 7-13 7z" fill="currentColor"/></svg><span>Play<span class="long"> animation</span></span></button>
+  </div>
+  <button type="button" id="resume" hidden>Resume animation</button>
+  <div id="notice" role="alert" hidden><p id="problem"></p><button type="button" id="retry">Retry playback</button> <a href="HDT-1080.mp4?v=2">Open 1080p video</a></div>
+  <div class="active-text" aria-live="polite" aria-atomic="true"><span id="now">Overview</span><span id="narrative">The plume rises between the two valves. The cutaway shows how steam could reach that spot.</span></div>
+ </section>
+ <aside aria-label="Playback chapters">
+ <div class="rail-heading">Chapters<span class="duration">50 seconds, silent</span></div>
+ <nav aria-label="Play from a chapter">
+  <button type="button" data-k="overview" data-t="0" aria-current="true"><time datetime="PT0S">0:00</time>Overview</button>
+  <button type="button" data-k="valve" data-t="7"><time datetime="PT7S">0:07</time>Components</button>
+  <button type="button" data-k="location" data-t="11.7"><time datetime="PT11.7S">0:12</time>Hole location</button>
+  <button type="button" data-k="exploded" data-t="14"><time datetime="PT14S">0:14</time>Exploded view</button>
+  <button type="button" data-k="cutaway" data-t="22"><time datetime="PT22S">0:22</time>Cutaway</button>
+  <button type="button" data-k="vent" data-t="26.4"><time datetime="PT26.4S">0:26</time>How it vents</button>
+  <button type="button" data-k="shell" data-t="32"><time datetime="PT32S">0:32</time>Shell leak path</button>
+  <button type="button" data-k="weld" data-t="37.5"><time datetime="PT37.5S">0:38</time>Weld leak path</button>
+  <button type="button" data-k="exterior" data-t="43"><time datetime="PT43S">0:43</time>Exterior</button>
+ </nav>
+ </aside>
+</div>
+<section class="explain" id="description" aria-labelledby="why">
+ <div>
+  <h2 id="why">One weep hole, two possible leak paths</h2>
+  <p>The <strong>¼-inch weep hole</strong> vents the space between the reinforcement pad and the tank shell. It lets trapped gas escape and helps prevent pressure from building under the pad. The hole passes through the pad only.</p>
+  <p>A leak in the tank shell or the nozzle attachment weld could reach this opening through connected gaps under the pad. <strong>The plume alone cannot pinpoint the damage.</strong></p>
+  <details><summary>What the animation can show</summary>
+   <p>The red circle marks an approximate location. The orange paths show separate possibilities, one at a time. The gaps are enlarged for visibility. The illustration cannot establish the actual leak path or leak rate. The actual leak path requires engineering verification.</p>
+   <p>These references explain how reinforcement pads vent.</p><a href="https://hsbfrontdoor.com/content/dam/munichre/hsbgrp/technical-resources/code-synopsis/e21/ALL%20BPV%20Code%20Books%2009012021.pdf#page=187" rel="noreferrer">Hartford Steam Boiler code synopsis, p. 156</a><a href="https://kezareng.com/articles/pressure-vessel-nozzles-repad" rel="noreferrer">Kezar Engineering’s guide to reinforcement pads</a>
+  </details>
+ </div>
+ <div class="controls" role="group" aria-label="Pause on a completed example">
+  <button type="button" data-still="36.77" aria-pressed="false"><span>01</span>Inspect shell path</button>
+  <button type="button" data-still="42.23" aria-pressed="false"><span>02</span>Inspect weld path</button>
+ </div>
+</section>
+<footer><div class="downloads"><a href="HDT-1080.mp4?v=2" download="HDT-1080p.mp4">Download 1080p</a><a href="HDT.mp4?v=2" download="HDT-4K.mp4">Download 4K</a></div></footer>
+</main>
 <script>
-const v=document.querySelector('video'),buttons=[...document.querySelectorAll('button')];
-buttons.forEach(b=>b.onclick=()=>{v.currentTime=Number(b.dataset.t)+.4;v.play()});
-v.ontimeupdate=()=>{const active=buttons.filter(b=>v.currentTime>=Number(b.dataset.t)).pop();buttons.forEach(b=>b.setAttribute('aria-current',String(b===active)))}
-</script></body></html>
+const resume=document.querySelector('#resume'),v=document.querySelector('#film'),play=document.querySelector('#play'),retry=document.querySelector('#retry'),notice=document.querySelector('#notice');
+const chapters=Array.from(document.querySelectorAll('button[data-t]')),stills=Array.from(document.querySelectorAll('button[data-still]'));
+const headings={
+ overview:['Overview','The plume rises between the two valves. The cutaway shows how steam could reach that spot.'],
+ valve:['Components','N35F503A is on the left. The 18-inch tank inlets are 27 inches apart on center. Blue marks the reinforcement pads.'],
+ location:['Hole location','The red circle marks the estimated location of the ¼-inch weep hole on the pad beneath N35F503A.'],
+ exploded:['Exploded view','The parts separate to show where they fit. The valve next to N35F503A stays in place for reference.'],
+ cutaway:['Cutaway','Follow the red circle as the view moves in toward the blue reinforcement pad.'],
+ vent:['How it vents','The weep hole ends at the shell. Gas trapped between the pad and shell can escape to the outside.'],
+ shell:['Shell example','An opening through the tank wall could let steam travel through connected gaps beneath the pad and out the weep hole.'],
+ weld:['Weld example','A leak through the nozzle attachment weld could reach the same weep hole. This is a separate example.'],
+ exterior:['Exterior','The plume alone cannot establish where the leak started. The actual leak path requires engineering verification.']
+};
+let active='',pending=null;
+v.controls=false;play.hidden=false;
+function refresh(){
+ const b=chapters.filter(b=>v.currentTime>=Number(b.dataset.t)-.001).pop()||chapters[0];
+ const k=b.dataset.k;
+ if(active!==k){
+  chapters.forEach(n=>n.setAttribute('aria-current',String(n===b)));
+  document.querySelector('#now').textContent=headings[k][0];
+  document.querySelector('#narrative').textContent=headings[k][1];
+  active=k;
+ }
+ stills.forEach(n=>n.setAttribute('aria-pressed',String(v.paused&&Math.abs(v.currentTime-Number(n.dataset.still))<.04)));
+}
+function fail(){
+ notice.hidden=false;v.controls=true;play.hidden=true;resume.hidden=true;
+ document.querySelector('#problem').textContent='The video could not play. Retry or open the smaller file directly.';
+}
+function show(){
+ const box=v.getBoundingClientRect();
+ if(box.top<0||box.bottom>window.innerHeight)v.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+function selectTime(time,run,focus){
+ v.controls=true;play.hidden=true;notice.hidden=true;
+ if(v.error){fail();return}
+ resume.hidden=run;
+ if(!run){
+  v.pause();v.controls=false;v.removeAttribute('poster');
+  if(v.preload!=='auto')v.preload='auto';
+ }
+ if(v.readyState>=1){v.currentTime=time;pending=null}
+ else pending=time;
+ if(run)v.play().catch(e=>{if(e.name!=='AbortError'&&e.name!=='NotAllowedError')fail()});
+ if(focus)show();refresh();
+}
+function fromHash(){
+ const h=location.hash.substring(1),b=chapters.find(n=>n.dataset.k===h);
+ if(b)selectTime(({vent:30.2,shell:36.77,weld:42.23,exploded:18,location:12.8,cutaway:24,exterior:45.4})[h]??Number(b.dataset.t)+.4,false,false);
+}
+function continuePlayback(){v.controls=true;resume.hidden=true;v.play().catch(fail);v.focus({preventScroll:true})}
+resume.addEventListener('click',continuePlayback);
+v.addEventListener('click',()=>{if(!v.controls){if(!play.hidden)play.click();else continuePlayback()}});
+play.addEventListener('click',()=>{selectTime(0,true,false);v.focus({preventScroll:true})});
+chapters.forEach(b=>b.addEventListener('click',()=>selectTime(Number(b.dataset.t)+(b.dataset.k==='overview'?0:.18),true,true)));
+stills.forEach(b=>b.addEventListener('click',()=>selectTime(Number(b.dataset.still),false,true)));
+v.addEventListener('loadedmetadata',()=>{if(pending!==null){v.currentTime=pending;pending=null}refresh()});
+for(const evt of ['timeupdate','seeking','seeked','play','pause','ended'])v.addEventListener(evt,refresh);
+v.addEventListener('play',()=>{v.controls=true;play.hidden=true;resume.hidden=true;notice.hidden=true});
+v.addEventListener('error',fail);
+v.querySelector('source:last-of-type').addEventListener('error',fail);
+retry.addEventListener('click',()=>{const t=pending??v.currentTime??0;v.load();selectTime(t,true,true)});
+window.addEventListener('hashchange',fromHash);
+if(v.error)fail();else fromHash();
+</script>
+</body>
+</html>
